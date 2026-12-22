@@ -1,0 +1,28 @@
+key: add-expense-android
+name: Add an expense
+labels:
+- android
+- android-smoke
+- android-regression
+timeout: 10m
+instructions: |-
+  # Setup Instructions:
+
+  The app is freshly installed, so it opens on a disclaimer screen with four checkboxes and an "I accept and agree"
+  button that stays disabled until all four are ticked.
+
+  # Test:
+
+  - **Disclaimer**: Tick all four checkboxes, then tap "I accept and agree"
+  - **Login**: Tap "Offline account"
+  - **Choose path**: Tap "Start fresh"
+  - **Set currency**: Keep US Dollar (USD) and tap "Set"
+  - **Add accounts**: Tap the "Cash" suggestion, then tap "Next"
+  - **Add categories**: Tap the "Food & Drinks" suggestion, then tap "Next"
+  - **Home Screen**: Tap the round "+" button at the bottom center, then tap "ADD EXPENSE"
+  - **Amount**: The amount keypad opens with the "cash" account selected. Tap the keys "2", "5" one at a time, check that the amount shows 25, then tap "Enter"
+  - **Choose category**: Tap "Food & Drinks"
+  - **Transaction**: Check that the screen shows "Expense", the category "Food & Drinks", "Pay with" cash and the amount "25.00 USD", then tap "Add"
+  - **Home Screen**: Verify the balance shows "USD -25.00", Expenses shows 25.00 USD, and today's transaction list has one "Food & Drinks" expense of 25.00 USD paid with cash
+
+  Expected: The expense is saved and the home screen totals update to match it.

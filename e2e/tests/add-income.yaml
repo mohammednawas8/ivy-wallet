@@ -1,0 +1,27 @@
+key: add-income-android
+name: Add income
+labels:
+- android
+- android-regression
+timeout: 10m
+instructions: |-
+  # Setup Instructions:
+
+  The app is freshly installed, so it opens on a disclaimer screen with four checkboxes and an "I accept and agree"
+  button that stays disabled until all four are ticked.
+
+  # Test:
+
+  - **Disclaimer**: Tick all four checkboxes, then tap "I accept and agree"
+  - **Login**: Tap "Offline account"
+  - **Choose path**: Tap "Start fresh"
+  - **Set currency**: Keep US Dollar (USD) and tap "Set"
+  - **Add accounts**: Tap the "Cash" suggestion, then tap "Next"
+  - **Add categories**: Tap the "Work" suggestion, then tap "Next"
+  - **Home Screen**: Tap the round "+" button at the bottom center, then tap "ADD INCOME"
+  - **Amount**: The amount keypad opens with the "cash" account selected. Tap the keys "1", "0", "0", "0" one at a time, check that the amount shows 1000 (it may be shown as 1,000), then tap "Enter"
+  - **Choose category**: Tap "Work"
+  - **Transaction**: Check that the screen shows "Income", the category "Work" and the amount 1,000.00 USD, then tap "Add"
+  - **Home Screen**: Verify the balance shows "USD 1,000.00", Income shows 1,000.00 USD, Expenses shows 0.00 USD, and today's transaction list has one "Work" income of 1,000.00 USD
+
+  Expected: The income is saved and the home screen totals update to match it.

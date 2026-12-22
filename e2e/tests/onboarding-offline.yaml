@@ -1,0 +1,25 @@
+key: onboarding-offline-android
+name: Onboarding with an offline account
+labels:
+- android
+- android-smoke
+- android-regression
+priority: high
+timeout: 8m
+instructions: |-
+  # Setup Instructions:
+
+  The app is freshly installed, so it opens on a disclaimer screen. It has four statements, each with a checkbox,
+  and an "I accept and agree" button that stays disabled until all four checkboxes are ticked.
+
+  # Test:
+
+  - **Disclaimer**: Tick all four checkboxes, then tap "I accept and agree"
+  - **Login**: Tap "Offline account"
+  - **Choose path**: Tap "Start fresh"
+  - **Set currency**: Keep the pre-selected currency (US Dollar, USD) and tap "Set"
+  - **Add accounts**: Tap the "Cash" suggestion, check that an account named "cash" with 0.00 USD appears in the list, then tap "Next"
+  - **Add categories**: Tap the "Food & Drinks" suggestion, then tap "Next"
+  - **Home Screen**: Verify the home screen shows the greeting "Hi", a balance of "USD 0.00", Income 0.00 USD, Expenses 0.00 USD and "No transactions"
+
+  Expected: Smooth progression through all onboarding screens, no errors, and an empty home screen in USD.
